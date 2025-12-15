@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Artlend  | Habilitación de Cliente</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body>
+  <div class="container mt-4">
+
+    <h1 class="mb-3">Habilitación de Clientes</h1>
+
+    <a th:href="@{/cliente/listar}" class="btn btn-dark mb-3">
+      Regresar
+    </a>
+
+    <!-- Inicio Tabla -->
+    <div class="table-responsive">
+      <table class="table table-striped table-hover table-bordered align-middle">
+        <thead class="table-dark text-center">
+          <tr>
+            <th>ID</th>
+            <th>Nombres</th>
+            <th>Apellidos</th>
+            <th>Tipo Documento</th>
+            <th>N° Documento</th>
+            <th>Celular</th>
+            <th>Correo</th>
+            <th>Distrito</th>
+            <th>Estado</th>
+				<th>Habilitar</th>
+            <th>Deshabilitar</th>
+            
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr th:each="cli : ${listarcliente}">
+            <td scope="row" row th:text="${cli.id}"></td>
+
+            <td th:text="${cli.nombres}"></td>
+            <td th:text="${cli.apellidos}"></td>
+            <td th:text="${cli.tipodocumento.nombre}"></td>
+            <td th:text="${cli.numerodocumento}"></td>
+            <td th:text="${cli.celular}"></td>
+            <td th:text="${cli.email}"></td>
+            <td th:text="${cli.distrito.nombre}"></td>
+            <td th:text="${cli.estado== 'A'} ? 'Habilitado' : 'Deshabilitado'"></td>
+            <td><a th:href="@{/cliente/habilitar/{id}(id=${cli.id})}" class="btn btn-success">Seleccionar</a></td>
+            <td><a th:href="@{/cliente/deshabilitar/{id}(id=${cli.id})}" class="btn btn-danger">Seleccionar</a></td>
+
+
+            </a>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <!-- Fin Tabla -->
+
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

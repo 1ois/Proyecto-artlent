@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Artlend  | Actualizar Pedido</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body>
+<div class="container mt-4">
+
+    <h1 class="mb-4">Actualización de Pedido</h1>
+
+    <!-- FORMULARIO -->
+    <form th:action="@{/pedido/actualizar/{id}(id=${listapedido.id})}"
+          method="post"
+          th:object="${listapedido}">
+
+        <!-- FILA 1 -->
+        <div class="row mb-3">
+            <div class="col-4">
+                <label class="form-label">Código Pedido</label>
+                <input type="text" class="form-control"
+                       th:field="*{codigoPedido}" readonly>
+            </div>
+
+            <div class="col-4">
+                <label class="form-label">Fecha Pedido</label>
+                <input type="date" class="form-control"
+                       th:field="*{fechaPedido}" required>
+            </div>
+
+            <div class="col-4">
+                <label class="form-label">Estado Entrega</label>
+                <select class="form-select" th:field="*{estadoEntrega}">
+                    <option value="PE">Pendiente</option>
+                    <option value="EN">Entregado</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- FILA 2 -->
+        <div class="row mb-3">
+            <div class="col-6">
+                <label class="form-label">Cliente</label>
+                <select class="form-select" th:field="*{cliente}" required>
+                    <option value="">Seleccione</option>
+                    <option th:each="c : ${listacliente}"
+                            th:value="${c.id}"
+                            th:text="${c.nombres + ' ' + c.apellidos}">
+                    </option>
+                </select>
+            </div>
+
+            <div class="col-6">
+                <label class="form-label">Distrito Envío</label>
+                <select class="form-select" th:field="*{distrito}" required>
+                    <option value="">Seleccione</option>
+                    <option th:each="d : ${listadistrito}"
+                            th:value="${d.id}"
+                            th:text="${d.nombre}">
+                    </option>
+                </select>
+            </div>
+        </div>
+
+        <!-- FILA 3 -->
+        <div class="row mb-3">
+            <div class="col-6">
+                <label class="form-label">Tipo Envío</label>
+                <select class="form-select" th:field="*{tipoEnvio}" required>
+                    <option value="">Seleccione</option>
+                    <option th:each="te : ${listatipoenvio}"
+                            th:value="${te.id}"
+                            th:text="${te.nombre}">
+                    </option>
+                </select>
+            </div>
+
+            <div class="col-6">
+                <label class="form-label">Dirección Entrega</label>
+                <input type="text" class="form-control"
+                       th:field="*{direccionEntrega}">
+            </div>
+        </div>
+
+        <!-- FILA 4 -->
+        <div class="row mb-3">
+            <div class="col-4">
+                <label class="form-label">Subtotal</label>
+                <input type="number" step="0.01"
+                       class="form-control"
+                       th:field="*{subtotal}">
+            </div>
+
+            <div class="col-4">
+                <label class="form-label">Costo Envío</label>
+                <input type="number" step="0.01"
+                       class="form-control"
+                       th:field="*{costoEnvio}">
+            </div>
+
+            <div class="col-4">
+                <label class="form-label">Total</label>
+                <input type="number" step="0.01"
+                       class="form-control"
+                       th:field="*{total}" readonly>
+            </div>
+        </div>
+
+        <!-- FILA 5 -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <label class="form-label">Observaciones</label>
+                <textarea class="form-control" rows="3"
+                          th:field="*{observaciones}"></textarea>
+            </div>
+        </div>
+
+        <!-- BOTONES -->
+        <div class="row">
+            <div class="col-12">
+                <button type="submit" class="btn btn-success">
+                    Actualizar
+                </button>
+
+                <a th:href="@{/pedido/listar}" class="btn btn-dark">
+                    Regresar
+                </a>
+            </div>
+        </div>
+
+    </form>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

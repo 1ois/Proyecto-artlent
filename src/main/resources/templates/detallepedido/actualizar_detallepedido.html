@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ARTLENT | Actualizar Detalle Pedido</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body>
+<div class="container mt-4">
+
+    <h1 class="mb-4">Actualizar Detalle de Pedido</h1>
+
+    <form th:action="@{/detallepedido/actualizar}" 
+          th:object="${listadetallepedido}" method="post">
+
+        <!-- ID oculto -->
+        <input type="hidden" th:field="*{id}" />
+
+        <!-- Pedido y Producto -->
+        <div class="row mb-3">
+            <div class="col-6">
+                <label class="form-label">Pedido</label>
+                <select class="form-select" th:field="*{pedido}" required>
+                    <option value="">Seleccione</option>
+                    <option th:each="ped : ${listapedido}" 
+                            th:value="${ped.id}" 
+                            th:text="${ped.codigoPedido}"
+                            th:selected="${detallepedido.pedido != null and ped.id == detallepedido.pedido.id}">
+                    </option>
+                </select>
+            </div>
+
+            <div class="col-6">
+                <label class="form-label">Producto</label>
+                <select class="form-select" th:field="*{producto}" required>
+                    <option value="">Seleccione</option>
+                    <option th:each="pro : ${listaproducto}" 
+                            th:value="${pro.id}" 
+                            th:text="${pro.nombres}"
+                            th:selected="${detallepedido.producto != null and pro.id == detallepedido.producto.id}">
+                    </option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Cantidad, Precio, Descuento -->
+        <div class="row mb-3">
+            <div class="col-4">
+                <label class="form-label">Cantidad</label>
+                <input type="number" class="form-control" th:field="*{cantidad}" id="cantidad" min="1" oninput="calcularSubtotal()" required/>
+            </div>
+
+            <div class="col-4">
+                <label class="form-label">Precio Unitario</label>
+                <input type="number" step="0.01" class="form-control" th:field="*{precioUnitario}" id="precioUnitario" oninput="calcularSubtotal()" required/>
+            </div>
+
+            <div class="col-4">
+                <label class="form-label">Descuento</label>
+                <input type="number" step="0.01" class="form-control" th:field="*{descuento}" id="descuento" oninput="calcularSubtotal()" 
+                       th:value="${detallepedido.descuento != null ? detallepedido.descuento : 0}"/>
+            </div>
+        </div>
+
+        <!-- Subtotal (solo lectura) -->
+        <div class="row mb-3">
+            <div class="col-4">
+                <label class="form-label">Subtotal Línea</label>
+                <input type="number" step="0.01" class="form-control" id="subtotalLinea" readonly
+                       th:value="${detallepedido.subtotalLinea != null ? detallepedido.subtotalLinea : 0}"/>
+            </div>
+        </div>
+
+        <!-- Botones -->
+        <div class="row mt-4">
+            <div class="col-12">
+                <button type="submit" class="btn btn-primary">Actualizar</button>
+                <a th:href="@{/detallepedido/listar}" class="btn btn-dark">Regresar</a>
+            </div>
+        </div>
+
+    </form>
+
+</div>
+
+<script>
+    function calcularSubtotal() {
+        let cantidad = parseFloat(document.getElementById("cantidad").value) || 0;
+        let precio = parseFloat(document.getElementById("precioUnitario").value) || 0;
+        let descuento = parseFloat(document.getElementById("descuento").value) || 0;
+        let subtotal = (cantidad * precio) - descuento;
+        if (subtotal < 0) subtotal = 0;
+        document.getElementById("subtotalLinea").value = subtotal.toFixed(2);
+    }
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

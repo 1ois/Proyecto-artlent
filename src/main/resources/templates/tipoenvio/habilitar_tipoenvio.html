@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Artlend | Habilitación de Tipo Envío</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+          rel="stylesheet"
+          integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+          crossorigin="anonymous" />
+</head>
+
+<body>
+<div class="container mt-4">
+
+    <h1 class="mb-4">Listado de Tipos de Envío</h1>
+
+    <div class="mb-3">
+        <a th:href="@{/tipoenvio/listar}" class="btn btn-dark">
+            Regresar
+        </a>
+    </div>
+
+    <!-- Inicio Tabla -->
+    <div class="table-responsive">
+        <table class="table table-striped table-hover table-bordered">
+            <thead class="table-dark">
+            <tr>
+                <th>Código</th>
+                <th>Nombre</th>
+                <th>Costo Base</th>
+                <th>Tiempo (días)</th>
+                <th>Estado</th>
+                <th>Habilitar</th>
+                <th>Deshabilitar</th>
+            </tr>
+            </thead>
+
+            <tbody>
+            <tr th:each="te : ${listatipoenvio}">
+                <td th:text="${te.id}"></td>
+                <td th:text="${te.nombre}"></td>
+                <td th:text="${te.costoBase}"></td>
+                <td th:text="${te.tiempoPromedioDias}"></td>
+                <td th:text="${te.estado== 'A'} ? 'Habilitado' : 'Deshabilitado'"></td>
+
+                <!-- Habilitar -->
+                <td>
+                    <a th:href="@{/tipoenvio/habilitar/{id}(id=${te.id})}"
+                       class="btn btn-success btn-sm">
+                        Seleccionar
+                    </a>
+                </td>
+
+                <!-- Deshabilitar -->
+                <td>
+                    <a th:href="@{/tipoenvio/deshabilitar/{id}(id=${te.id})}"
+                       class="btn btn-danger btn-sm">
+                        Seleccionar
+                    </a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+    <!-- Fin Tabla -->
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+</body>
+</html>

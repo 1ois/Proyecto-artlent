@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Artlend | Registro Producto</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+</head>
+
+<body>
+<div class="container mt-4">
+
+    <h1 class="mb-4">Registro de Producto</h1>
+
+    <!-- Inicio del Formulario -->
+    <form th:action="@{/producto/registrar}"
+          method="post"
+          th:object="${producto}">
+		  <div class="col-6 mb-3">
+		      <label class="form-label">Código del Producto</label>
+		      <input type="text"
+		             class="form-control"
+		             placeholder="Ingrese el código"
+		             th:field="*{codigoProducto}"
+		             required>
+		  </div>
+
+        <div class="col-6 mb-3">
+            <label class="form-label">Nombre</label>
+            <input type="text"
+                   class="form-control"
+                   placeholder="Ingrese el nombre del producto"
+                   th:field="*{nombres}"
+                   required>
+        </div>
+
+        <div class="col-6 mb-3">
+            <label class="form-label">Precio</label>
+            <input type="number"
+                   step="0.01"
+                   class="form-control"
+                   placeholder="Ingrese el precio"
+                   th:field="*{precio}"
+                   required>
+        </div>
+
+        <div class="col-6 mb-3">
+            <label class="form-label">Stock</label>
+            <input type="number"
+                   class="form-control"
+                   placeholder="Ingrese el stock"
+                   th:field="*{stock}"
+                   required>
+        </div>
+
+        <div class="col-6 mb-3">
+            <label class="form-label">Descripción</label>
+            <textarea class="form-control"
+                      rows="3"
+                      placeholder="Ingrese la descripción"
+                      th:field="*{descripcion}"
+                      required></textarea>
+        </div>
+
+		<div class="col-6 mb-3">
+		       <label class="form-label">Categoria</label>
+		       <textarea class="form-control"
+		                 rows="3"
+		                 placeholder="Ingrese la categoria"
+		                 th:field="*{categoria}"
+		                 required></textarea>
+		   </div>
+
+        <div class="col-6 mb-3">
+            <label class="form-label">Estado</label>
+            <select class="form-select"
+                    th:field="*{estado}"
+                    required>
+                <option value="1">Habilitado</option>
+                <option value="0">Deshabilitado</option>
+            </select>
+        </div>
+
+        <div class="col-6 mt-3">
+            <button type="submit" class="btn btn-primary">
+                Registrar
+            </button>
+            <a th:href="@{/producto/listar}" class="btn btn-dark">
+                Regresar
+            </a>
+        </div>
+
+    </form>
+    <!-- Fin del Formulario -->
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

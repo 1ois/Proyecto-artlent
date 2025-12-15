@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Artlend  | Registro Cliente</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body>
+  <div class="container mt-4">
+
+    <h1 class="mb-4">Registro de Cliente</h1>
+
+    <!-- Inicio Formulario -->
+    <form th:action="@{/cliente/registrar}" method="post" th:object="${cliente}">
+
+      <!-- FILA 1 -->
+      <div class="row mb-3">
+        <div class="col-6">
+          <label class="form-label">Nombres</label>
+          <input type="text" class="form-control" placeholder="Ingrese nombres" th:field="*{nombres}" required>
+        </div>
+
+        <div class="col-6">
+          <label class="form-label">Apellidos</label>
+          <input type="text" class="form-control" placeholder="Ingrese apellidos" th:field="*{apellidos}" required>
+        </div>
+      </div>
+
+      <!-- FILA 2 -->
+      <div class="row mb-3">
+        <div class="col-4">
+          <label class="form-label">Tipo de Documento</label>
+          <select class="form-select" th:field="*{tipodocumento}" required>
+            <option value="">Seleccione</option>
+            <option th:each="td : ${listartipodocu}" th:value="${td.id}" th:text="${td.nombre}">
+            </option>
+          </select>
+        </div>
+
+        <div class="col-4">
+          <label class="form-label">Número Documento</label>
+          <input type="text" class="form-control" placeholder="Ingrese número" th:field="*{numerodocumento}" required>
+        </div>
+        <div class="col-4">
+          <label class="form-label"> Número Celular</label>
+          <input type="text" class="form-control" placeholder="Ingrese número" th:field="*{celular}" required>
+        </div>
+        <div class="col-4">
+          <label class="form-label"> Correo</label>
+          <input type="text" class="form-control" placeholder="Ingrese su correo" th:field="*{email}" required>
+        </div>
+        <div class="col-4">
+          <label class="form-label">Distrito</label>
+          <select class="form-select" th:field="*{distrito}" required>
+            <option value="">Seleccione</option>
+            <option th:each="dis : ${listardistrito}" th:value="${dis.id}" th:text="${dis.nombre}">
+            </option>
+          </select>
+        </div>
+      </div>
+
+      <!-- FILA 3 -->
+      <div class="row mb-3">
+        <div class="col-12">
+          <label class="form-label">Dirección</label>
+          <textarea class="form-control" rows="3" placeholder="Ingrese dirección" th:field="*{direccion}">
+          </textarea>
+        </div>
+      </div>
+
+      <!-- FILA 4 (ESTADO SIN CHECKBOX) -->
+      <div class="row mb-4">
+        <div class="col-4">
+          <label class="form-label">Estado del Cliente</label>
+          <select class="form-select" th:field="*{estado}" required>
+            <option value="1">Habilitado</option>
+            <option value="0">Inhabilitado</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- BOTONES -->
+      <div class="row">
+        <div class="col-12">
+          <button type="submit" class="btn btn-primary">
+            Registrar
+          </button>
+
+          <a th:href="@{/cliente/listar}" class="btn btn-dark">
+            Regresar
+          </a>
+        </div>
+      </div>
+
+    </form>
+    <!-- Fin Formulario -->
+
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
